@@ -45,19 +45,19 @@ glBindVertexArray(vao);
 *Actually, I'd done this from the getgo. I think that Mac uses the core profile (Windows uses compatibility profile by default, I think) so it wasn't binding to a default vertex array*
 
 Now we don't actually need to enableVertexAttribArray & vertexAttribPointer, and we don't need to bind the buffer.  
-
-After `glUniform4f`  add
+To prove this fact:
+ - After `glUniform4f`  add
 ```
 glBindVertexArray(0);
 ```
 to clear.
  
-In the while loop, after glUniform4f, 
+ - In the while loop, after glUniform4f, 
 `glBindVertexArray(vao);`
-
-Clearly, the vertex buffer is being bound to the vertex array object
-This is done up in 
+ - Clearly, the vertex buffer is being bound to the vertex array object
+ - This is done up in 
 `glVertexAttribPointer(0, 2, ...);` which is bound to the currently bound vao. 
  
-You could theoretically just bind one default vao and leave it that way for the whole program. Then you could bind a vertex buffer for every different shape.
-Or, for every piece of geometry, create vao specify specifications once (bind vertex buffer, enableVertexArray, vertexAttrib), then bind a different vao before each draw call. This way is usually a bit faster.
+ - You could theoretically just bind one default vao and leave it that way for the whole program. 
+ - Then you could bind a vertex buffer for every different shape.
+ - Or, for every piece of geometry, create vao specify specifications once (bind vertex buffer, enableVertexArray, vertexAttrib), then bind a different vao before each draw call. This way is usually a bit faster.
