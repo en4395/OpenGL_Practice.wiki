@@ -54,6 +54,7 @@ to clear.
  
  - In the while loop, after glUniform4f, 
 `glBindVertexArray(vao);` 
+
 Clearly, the vertex buffer is being bound to the vertex array object
  - This is done up in 
 `glVertexAttribPointer(0, 2, ...);` which is bound to the currently bound vao. 
