@@ -53,11 +53,10 @@ glBindVertexArray(0);
 to clear.
  
  - In the while loop, after glUniform4f, 
-`glBindVertexArray(vao);`
- - Clearly, the vertex buffer is being bound to the vertex array object
+`glBindVertexArray(vao);` 
+Clearly, the vertex buffer is being bound to the vertex array object
  - This is done up in 
 `glVertexAttribPointer(0, 2, ...);` which is bound to the currently bound vao. 
- 
  - You could theoretically just bind one default vao and leave it that way for the whole program. 
  - Then you could bind a vertex buffer for every different shape.
  - Or, for every piece of geometry, create vao specify specifications once (bind vertex buffer, enableVertexArray, vertexAttrib), then bind a different vao before each draw call. This way is usually a bit faster.
